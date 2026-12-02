@@ -1,7 +1,7 @@
 # Keystation Piano 🎹
 
-[![CI](https://github.com/VblankLabs/keystation-piano/actions/workflows/ci.yml/badge.svg)](https://github.com/VblankLabs/keystation-piano/actions/workflows/ci.yml)
-[![Deploy](https://github.com/VblankLabs/keystation-piano/actions/workflows/pages.yml/badge.svg)](https://vblanklabs.github.io/keystation-piano/)
+[![CI](https://github.com/VblankLabs/keystation-piano/workflows/CI/badge.svg)](https://github.com/VblankLabs/keystation-piano/actions/workflows/ci.yml)
+[![Deploy](https://github.com/VblankLabs/keystation-piano/workflows/Deploy%20to%20GitHub%20Pages/badge.svg)](https://vblanklabs.github.io/keystation-piano/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](./LICENSE)
 
 [English](./README.md) | **Español**
