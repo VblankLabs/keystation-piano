@@ -1,0 +1,41 @@
+{
+  "name": "keystation-piano",
+  "version": "1.0.0",
+  "description": "Browser-based piano learning app for M-Audio Keystation 49 MK3, any MIDI keyboard, or computer keyboard — with MIDI/MusicXML support, 49-key smart octave fitting, velocity calibration, sustain pedal wizard, and Kontakt/DAW MIDI bridge.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite --open",
+    "test": "node --test tests/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VblankLabs/keystation-piano.git"
+  },
+  "homepage": "https://vblanklabs.github.io/keystation-piano/",
+  "bugs": {
+    "url": "https://github.com/VblankLabs/keystation-piano/issues"
+  },
+  "keywords": [
+    "piano",
+    "midi",
+    "web-midi",
+    "musicxml",
+    "keystation",
+    "synthesia",
+    "music-learning",
+    "vite"
+  ],
+  "author": "VblankLabs",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@tonejs/midi": "^2.0.28",
+    "fflate": "^0.8.3",
+    "smplr": "^1.2.0"
+  },
+  "devDependencies": {
+    "vite": "^8.3.6"
+  }
+}

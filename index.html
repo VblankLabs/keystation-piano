@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keystation Piano</title>
+    <meta name="theme-color" content="#05060f" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1023'/><rect x='6' y='8' width='5' height='16' rx='1.5' fill='%2338bdf8'/><rect x='13.5' y='8' width='5' height='16' rx='1.5' fill='%23818cf8'/><rect x='21' y='8' width='5' height='16' rx='1.5' fill='%23f472b6'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ─── Top bar ─── -->
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo"><span></span><span></span><span></span></div>
+          <div>
+            <div class="brand-name">Keystation Piano</div>
+            <div class="brand-sub" id="songTitle" data-i18n="freeMode">Free play</div>
+          </div>
+        </div>
+
+        <div class="transport" id="transport">
+          <button class="icon-btn" id="btnLibrary" data-i18n-title="libTitle" data-i18n-aria="libAria">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </button>
+          <button class="icon-btn" id="btnRestart" data-i18n-title="restartTitle" data-i18n-aria="restartAria">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button class="play-btn" id="btnPlay" data-i18n-title="playTitle" data-i18n-aria="playAria">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+          <div class="seek">
+            <span id="timeCur">0:00</span>
+            <div class="seekbar" id="seekbar" role="slider" data-i18n-aria="seekAria">
+              <div class="seek-loop" id="seekLoop"></div>
+              <div class="seek-fill" id="seekFill"></div>
+              <div class="seek-thumb" id="seekThumb"></div>
+            </div>
+            <span id="timeTot">0:00</span>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <div class="chip" id="midiChip" data-i18n-title="midiChipTitle">
+            <span class="dot"></span><span id="midiName" data-i18n="noMidi">No MIDI</span>
+          </div>
+          <button class="icon-btn lang-btn" id="btnLang" data-i18n-title="langTitle" data-i18n-aria="langTitle">EN</button>
+          <button class="icon-btn" id="btnFullscreen" data-i18n-title="fullscreenTitle" data-i18n-aria="fullscreenTitle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+          <button class="icon-btn" id="btnSettings" data-i18n-title="settingsTitle" data-i18n-aria="settingsAria">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ─── Practice bar ─── -->
+      <nav class="practice" id="practiceBar">
+        <div class="seg" id="segMode" data-i18n-title="modeTitle">
+          <button data-v="listen" data-i18n="modeListen">Listen</button>
+          <button data-v="wait" data-i18n="modeWait">Learn</button>
+          <button data-v="play" data-i18n="modePlay">Real time</button>
+        </div>
+        <div class="seg" id="segHands" data-i18n-title="handsTitle">
+          <button data-v="L"><span class="hand-dot l"></span><span data-i18n="handLeft">Left</span></button>
+          <button data-v="both" data-i18n="handBoth">Both</button>
+          <button data-v="R"><span data-i18n="handRight">Right</span><span class="hand-dot r"></span></button>
+        </div>
+        <label class="slider" data-i18n-title="speedTitle">
+          <span data-i18n="speedLabel">Speed</span>
+          <input type="range" id="speed" min="25" max="150" step="5" value="100" />
+          <b id="speedVal">100%</b>
+        </label>
+        <button class="toggle" id="btnMetro" data-i18n-title="metronome">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8l-2-17h-4z"/><path d="M12 15l5-8"/></svg><span data-i18n="metronome">Metronome</span>
+        </button>
+        <div class="loop-btns" data-i18n-title="loopTitle">
+          <button class="toggle" id="btnLoopA" aria-label="Loop A">A</button>
+          <button class="toggle" id="btnLoopB" aria-label="Loop B">B</button>
+          <button class="toggle" id="btnLoopAuto" data-i18n-title="loopAutoTitle">+5%</button>
+          <button class="toggle" id="btnLoopClear" data-i18n-title="loopClearTitle" data-i18n-aria="loopClearTitle">✕</button>
+        </div>
+        <select class="practice-select" id="selFit" data-i18n-title="fitTitle" data-i18n-aria="fitTitle"></select>
+        <button class="toggle" id="btnTracks" data-i18n="tracksBtn" data-i18n-title="tracksTitle" style="display:none">Tracks</button>
+      </nav>
+
+      <!-- ─── Stage ─── -->
+      <main class="stage">
+        <canvas id="canvas"></canvas>
+        <div class="hud" id="hud">
+          <div class="hud-score"><span id="score">0</span><small data-i18n="points">points</small></div>
+          <div class="hud-combo" id="comboBox"><span id="combo">0</span><small data-i18n="combo">combo</small></div>
+          <div class="hud-acc"><span id="acc">100%</span><small data-i18n="accuracy">accuracy</small></div>
+        </div>
+        <div class="status-pills">
+          <div class="pill" id="pillInstrument">Splendid Grand Piano</div>
+          <div class="pill" id="pillOutput" data-i18n="internalSound">Internal sound</div>
+          <div class="pill sustain" id="pillSustain" data-i18n="sustain">Sustain</div>
+          <div class="pill" id="pillOctave">PC keyboard: octave 0</div>
+          <div class="pill waiting" id="pillWaiting" data-i18n="waitingNote">Waiting for your note…</div>
+          <div class="pill pedal-hint" id="pillPedalHint">Press pedal</div>
+          <div class="pill octave-cue" id="pillOctaveCue"></div>
+        </div>
+        <div class="loader" id="loader">
+          <div class="loader-bar"><div id="loaderFill"></div></div>
+          <span id="loaderText" data-i18n="loadingPiano">Loading piano…</span>
+        </div>
+      </main>
+    </div>
+
+    <!-- ─── Splash screen ─── -->
+    <div class="overlay show" id="splash">
+      <div class="splash-card">
+        <div class="logo big"><span></span><span></span><span></span></div>
+        <h1>Keystation Piano</h1>
+        <p data-i18n-html="splashDesc">Learn and play with your <b>M-Audio Keystation 49 MK3</b>, any MIDI keyboard, or your computer keyboard.</p>
+        <button class="primary" id="btnStart" data-i18n="startBtn">Start</button>
+        <p class="hint" data-i18n="splashHint">or press any key on your keyboard</p>
+      </div>
+    </div>
+
+    <!-- ─── Library ─── -->
+    <div class="overlay" id="library" role="dialog" aria-modal="true" data-i18n-aria="songsHeading">
+      <div class="modal">
+        <div class="modal-head">
+          <h2 data-i18n="songsHeading">Songs</h2>
+          <button class="icon-btn" data-close data-i18n-aria="closeAria">✕</button>
+        </div>
+        <div class="drop" id="drop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>
+          <div>
+            <b data-i18n="dropTitle">Drop a song or sheet music here</b>
+            <span><span data-i18n="dropOr">or</span> <label class="link"><span data-i18n="chooseFile">choose a file</span><input type="file" id="fileInput" accept=".mid,.midi,.musicxml,.xml,.mxl,.pdf,.png,.jpg,.jpeg,.tif,.tiff,.bmp" hidden /></label></span>
+            <div class="formats">
+              <span class="fmt">MIDI</span><span class="fmt">MusicXML / MXL</span><span class="fmt">PDF</span><span class="fmt" data-i18n="fmtPhoto">Photo / scan</span>
+            </div>
+          </div>
+        </div>
+        <div class="lib-tools">
+          <button class="toggle" id="btnSaveXml" data-i18n="saveXmlBtn" data-i18n-title="saveXmlTitle">Save MusicXML</button>
+        </div>
+        <div class="song-list" id="songList"></div>
+      </div>
+    </div>
+
+    <!-- ─── Settings drawer ─── -->
+    <aside class="drawer" id="settings" role="dialog" data-i18n-aria="settingsHeading">
+      <div class="modal-head">
+        <h2 data-i18n="settingsHeading">Settings</h2>
+        <button class="icon-btn" data-close data-i18n-aria="closeAria">✕</button>
+      </div>
+
+      <section>
+        <h3 data-i18n="secGeneral">Language</h3>
+        <label class="field"><span data-i18n="langField">Interface language</span>
+          <select id="selLang">
+            <option value="en">English (C D E)</option>
+            <option value="es">Español (Do Re Mi)</option>
+          </select>
+        </label>
+      </section>
+
+      <section>
+        <h3 data-i18n="secMidi">MIDI Keyboard</h3>
+        <label class="field"><span data-i18n="inputLabel">Input</span><select id="selMidiIn"></select></label>
+        <label class="field"><span data-i18n="kbSizeLabel">Keyboard size</span><select id="selKeyboard"></select></label>
+        <label class="check"><input type="checkbox" id="chkFitOrigPitch" /> <span data-i18n="fitOrigPitch">When fitting octaves, sound at original pitch</span></label>
+        <p class="note" id="midiNote"></p>
+      </section>
+
+      <section>
+        <h3 data-i18n="secVelocity">Key velocity (touch)</h3>
+        <p class="note" data-i18n="velNote"></p>
+        <button class="primary small" id="btnVelCalibrate" data-i18n="velCalibrateBtn">Calibrate to my playing</button>
+        <label class="field"><span data-i18n="velPresetLabel">Quick preset</span><select id="selVelPreset"></select></label>
+        <canvas id="velGraph" class="vel-graph"></canvas>
+        <div class="vel-last" id="velLast" data-i18n="velLastHint">Play a key to see it on the graph</div>
+        <div id="velCustom">
+          <label class="field"><span><span data-i18n="velSensLabel">Sensitivity</span> <b id="velCurveVal"></b></span>
+            <input type="range" id="velCurve" min="-100" max="100" value="0" />
+            <small class="range-ends"><span data-i18n="velHard">heavy</span><span data-i18n="velVerySens">very sensitive</span></small>
+          </label>
+          <label class="field"><span><span data-i18n="velInMaxLabel">Your hardest strike</span> <b id="velInMaxVal"></b></span>
+            <input type="range" id="velInMax" min="30" max="127" value="127" />
+            <small class="hint" data-i18n="velInMaxHint"></small>
+          </label>
+          <label class="field"><span><span data-i18n="velOutMinLabel">Minimum volume</span> <b id="velOutMinVal"></b></span>
+            <input type="range" id="velOutMin" min="1" max="100" value="1" />
+            <small class="hint" data-i18n="velOutMinHint"></small>
+          </label>
+          <label class="field"><span><span data-i18n="velOutMaxLabel">Maximum ceiling</span> <b id="velOutMaxVal"></b></span>
+            <input type="range" id="velOutMax" min="40" max="127" value="127" />
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" id="chkVelFixed" /> <span data-i18n="velFixedCheck">Fixed velocity</span></label>
+        <label class="field" id="velFixedRow"><span><span data-i18n="velFixedLabel">Fixed velocity</span> <b id="velFixedVal"></b></span>
+          <input type="range" id="velFixed" min="20" max="127" value="100" />
+        </label>
+        <label class="field"><span><span data-i18n="pcVelLabel">Computer keyboard & mouse</span> <b id="pcVelVal"></b></span>
+          <input type="range" id="pcVel" min="20" max="127" value="96" />
+        </label>
+      </section>
+
+      <section>
+        <h3 data-i18n="secPedal">Sustain pedal</h3>
+        <div class="pedal-status">
+          <div class="pedal-led" id="pedalLed"></div>
+          <div>
+            <b id="pedalLedText">Released</b>
+            <span id="pedalInfo">Controller: CC64</span>
+            <span id="pedalRaw" class="mono"></span>
+          </div>
+        </div>
+        <button class="primary small" id="btnPedalWizard" data-i18n="pedalWizardBtn">Pedal setup wizard</button>
+        <label class="check"><input type="checkbox" id="chkPedalInvert" /> <span data-i18n="pedalInvertCheck">Invert pedal</span></label>
+        <label class="field"><span data-i18n="pedalSongMode">Song sustain pedal</span>
+          <select id="selPedalMode">
+            <option value="user" data-i18n="pedalUserOpt">I press it (with visual cues)</option>
+            <option value="auto" data-i18n="pedalAutoOpt">Auto-pedal by app</option>
+          </select>
+        </label>
+        <p class="note" data-i18n-html="pedalTipHtml"></p>
+      </section>
+
+      <section>
+        <h3 data-i18n="secSound">Sound</h3>
+        <label class="field"><span data-i18n="instrumentLabel">Instrument</span><select id="selInstrument"></select></label>
+        <label class="field"><span data-i18n="volumeLabel">Volume</span><input type="range" id="volume" min="0" max="100" value="85" /></label>
+        <label class="field"><span data-i18n="reverbLabel">Reverb</span><input type="range" id="reverb" min="0" max="100" value="22" /></label>
+      </section>
+
+      <section>
+        <h3 data-i18n="secMidiOut">Kontakt / DAW (MIDI out)</h3>
+        <label class="field"><span data-i18n="sendToLabel">Send to</span><select id="selMidiOut"></select></label>
+        <label class="field"><span data-i18n="midiChLabel">Channel</span><select id="selMidiCh"></select></label>
+        <label class="check"><input type="checkbox" id="chkInternal" checked /> <span data-i18n="chkInternal">Also play internal piano</span></label>
+        <p class="note" data-i18n-html="midiOutNote"></p>
+      </section>
+
+      <section>
+        <h3 data-i18n="secView">Display</h3>
+        <label class="field"><span data-i18n="zoomLabel">Zoom (visible seconds)</span><input type="range" id="lookahead" min="15" max="80" value="32" /></label>
+        <label class="field"><span data-i18n="leadInLabel">Countdown lead-in</span>
+          <select id="selLeadIn">
+            <option value="0" data-i18n="leadIn0">No countdown</option>
+            <option value="1.5" data-i18n="leadIn15">Short (1.5 s)</option>
+            <option value="2.5" data-i18n="leadIn25">Normal (2.5 s)</option>
+            <option value="4" data-i18n="leadIn4">Long (4 s)</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="chkNames" checked /> <span data-i18n="chkNames">Note names on bars</span></label>
+        <label class="check"><input type="checkbox" id="chkKeyLabels" /> <span data-i18n="chkKeyLabels">Show computer keyboard keys</span></label>
+        <label class="check"><input type="checkbox" id="chkParticles" checked /> <span data-i18n="chkParticles">Particles</span></label>
+        <label class="check"><input type="checkbox" id="chkBeams" checked /> <span data-i18n="chkBeams">Light beams</span></label>
+      </section>
+
+      <section class="shortcuts">
+        <h3 data-i18n="secShortcuts">Shortcuts</h3>
+        <div data-i18n-html="shortcutsHtml"></div>
+      </section>
+    </aside>
+
+    <!-- ─── Results ─── -->
+    <div class="overlay" id="results" role="dialog" aria-modal="true" aria-label="Results">
+      <div class="modal results">
+        <div class="stars" id="stars"></div>
+        <div class="res-best" id="resBest" data-i18n="newRecord">★ New record</div>
+        <h2 id="resTitle">Well done!</h2>
+        <div class="res-grid">
+          <div><b id="resAcc">0%</b><span data-i18n="resAcc">accuracy</span></div>
+          <div><b id="resCombo">0</b><span data-i18n="resCombo">best combo</span></div>
+          <div><b id="resScore">0</b><span data-i18n="resScore">points</span></div>
+        </div>
+        <div class="res-detail" id="resDetail"></div>
+        <div class="res-actions">
+          <button class="secondary" id="btnResLib" data-i18n="otherSong">Another song</button>
+          <button class="primary" id="btnResRetry" data-i18n="retry">Retry</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── MIDI Track Selector ─── -->
+    <div class="overlay" id="tracksModal" role="dialog" aria-modal="true" data-i18n-aria="tracksHeading">
+      <div class="modal">
+        <div class="modal-head">
+          <h2 data-i18n="tracksHeading">MIDI file tracks</h2>
+          <button class="icon-btn" data-close data-i18n-aria="closeAria">✕</button>
+        </div>
+        <p class="note" style="margin-bottom:12px" data-i18n-html="tracksDesc"></p>
+        <div class="tracks-list" id="tracksList"></div>
+        <div class="res-actions" style="margin-top:16px">
+          <button class="secondary" data-close data-i18n="cancel">Cancel</button>
+          <button class="primary" id="btnTracksApply" data-i18n="apply">Apply</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Help: PDF / Photo OMR ─── -->
+    <div class="overlay" id="omrHelp" role="dialog" aria-modal="true" data-i18n-aria="omrHeading">
+      <div class="modal">
+        <div class="modal-head">
+          <h2 data-i18n="omrHeading">Read PDF or photo sheet music</h2>
+          <button class="icon-btn" data-close data-i18n-aria="closeAria">✕</button>
+        </div>
+        <div data-i18n-html="omrBodyHtml"></div>
+      </div>
+    </div>
+
+    <!-- ─── Velocity Calibration Wizard ─── -->
+    <div class="overlay" id="velWizard" role="dialog" aria-modal="true" data-i18n-aria="velWizHeading">
+      <div class="modal wizard">
+        <div class="modal-head">
+          <h2 data-i18n="velWizHeading">Calibrate touch</h2>
+          <button class="icon-btn" data-close data-i18n-aria="closeAria">✕</button>
+        </div>
+        <div id="velWizBody"></div>
+        <div class="vel-dots" id="velDots"></div>
+        <div class="res-actions">
+          <button class="secondary" id="velWizRetry" data-i18n="retry">Retry</button>
+          <button class="primary" id="velWizNext" data-i18n="next">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Pedal Wizard ─── -->
+    <div class="overlay" id="pedalWizard" role="dialog" aria-modal="true" data-i18n-aria="pedalWizHeading">
+      <div class="modal wizard">
+        <div class="modal-head">
+          <h2 data-i18n="pedalWizHeading">Pedal setup</h2>
+          <button class="icon-btn" data-close data-i18n-aria="closeAria">✕</button>
+        </div>
+        <div id="wizBody"></div>
+        <div class="res-actions">
+          <button class="secondary" id="wizRetry" data-i18n="retry">Retry</button>
+          <button class="primary" data-close data-i18n="done">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Pedal Guide ─── -->
+    <div class="overlay" id="pedalHelp" role="dialog" aria-modal="true" data-i18n-aria="pedalGuideHeading">
+      <div class="modal guide">
+        <div class="modal-head">
+          <h2 data-i18n="pedalGuideHeading">Sustain pedal guide</h2>
+          <button class="icon-btn" data-close data-i18n-aria="closeAria">✕</button>
+        </div>
+        <div data-i18n-html="pedalGuideHtml"></div>
+        <div class="res-actions">
+          <button class="primary" id="btnHelpWizard" data-i18n="openWizardBtn">Open wizard</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

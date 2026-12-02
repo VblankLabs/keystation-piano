@@ -1,0 +1,17 @@
+{
+  "name": "Keystation Piano",
+  "short_name": "Keystation",
+  "description": "Piano learning & practice app for MIDI keyboards (Keystation 49 MK3), computer keyboard, and mouse",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#05060f",
+  "theme_color": "#05060f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
